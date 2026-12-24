@@ -1,3 +1,10 @@
+import java.util.Properties
+
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -9,8 +16,8 @@ android {
         applicationId = "com.pixeleq.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.1.1"
     }
     buildFeatures { viewBinding = true; buildConfig = true }
     compileOptions {
@@ -18,6 +25,26 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
+
+    signingConfigs {
+        create("release") {
+            storeFile = file("../pixeleq-release.jks")
+            storePassword = localProps.getProperty("PIXELEQ_STORE_PASSWORD") ?: ""
+            keyAlias = "pixeleq"
+            keyPassword = localProps.getProperty("PIXELEQ_KEY_PASSWORD") ?: ""
+        }
+    }
+
+    buildTypes {
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
 }
 dependencies {
     implementation("androidx.core:core-ktx:1.13.1")

@@ -1,0 +1,10 @@
+<resources>
+    <color name="primary">#0B57D0</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#D3E3FD</color>
+    <color name="on_primary_container">#041E49</color>
+    <color name="secondary_container">#C2E7FF</color>
+    <color name="surface">#F8FAFD</color>
+    <color name="surface_high">#E9EEF6</color>
+    <color name="on_surface">#1F1F1F</color>
+</resources>

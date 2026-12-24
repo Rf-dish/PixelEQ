@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true">
+  <com.google.android.material.appbar.AppBarLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:fitsSystemWindows="true">
+    <com.google.android.material.appbar.CollapsingToolbarLayout style="?attr/collapsingToolbarLayoutLargeStyle"
+        android:layout_width="match_parent" android:layout_height="?attr/collapsingToolbarLayoutLargeSize"
+        app:title="Equalizer" app:layout_scrollFlags="scroll|exitUntilCollapsed|snap">
+      <com.google.android.material.appbar.MaterialToolbar android:layout_width="match_parent"
+          android:layout_height="?attr/actionBarSize" app:layout_collapseMode="pin"/>
+    </com.google.android.material.appbar.CollapsingToolbarLayout>
+  </com.google.android.material.appbar.AppBarLayout>
+  <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+      app:layout_behavior="@string/appbar_scrolling_view_behavior">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+      <include android:id="@+id/mini" layout="@layout/mini_player"/>
+      <com.google.android.material.card.MaterialCardView style="@style/EqCard" app:cardCornerRadius="28dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="24dp" android:paddingVertical="12dp">
+          <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/master" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:text="Equalizer global" android:textSize="18sp"/>
+        </LinearLayout>
+      </com.google.android.material.card.MaterialCardView>
+      <com.google.android.material.card.MaterialCardView style="@style/EqCard" app:cardCornerRadius="24dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="24dp" android:paddingVertical="12dp">
+          <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/autoStart" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:text="Auto-start on boot" android:textSize="18sp"/>
+        </LinearLayout>
+      </com.google.android.material.card.MaterialCardView>
+      <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none" android:layout_marginBottom="12dp">
+        <com.google.android.material.chip.ChipGroup android:id="@+id/chips" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" app:singleLine="true" app:singleSelection="true">
+        <com.google.android.material.chip.Chip android:id="@+id/chipAuto" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Auto"/>
+        <com.google.android.material.chip.Chip android:id="@+id/chipMusic" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Music"/>
+        <com.google.android.material.chip.Chip android:id="@+id/chipVocal" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Vocal"/>
+        <com.google.android.material.chip.Chip android:id="@+id/chipBass" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Bass"/>
+        <com.google.android.material.chip.Chip android:id="@+id/chipFlat" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Flat"/>
+        </com.google.android.material.chip.ChipGroup>
+      </HorizontalScrollView>
+      <com.google.android.material.card.MaterialCardView style="@style/EqCard" app:cardCornerRadius="24dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="24dp" android:paddingVertical="12dp">
+          <LinearLayout android:id="@+id/bands" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+          <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bass Boost"/>
+          <com.google.android.material.slider.Slider android:id="@+id/bass" android:layout_width="match_parent" android:layout_height="wrap_content" android:contentDescription="Bass Boost"
+              android:valueFrom="0" android:valueTo="10" android:stepSize="1"/>
+        </LinearLayout>
+      </com.google.android.material.card.MaterialCardView>
+      <com.google.android.material.card.MaterialCardView style="@style/EqCard" app:cardCornerRadius="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="24dp" android:paddingVertical="12dp">
+          <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceBodyMedium"/>
+        </LinearLayout>
+      </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+  </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

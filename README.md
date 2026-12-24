@@ -17,3 +17,5 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ## Note
 If your OS keeps killing the app in the background, set PixelEQ's battery optimization to **Unrestricted** in your phone settings.
+
+"Because this app is not on the Google Play Store, Play Protect may show an 'Unrecognized app' warning during installation. Tap More details > Install anyway."

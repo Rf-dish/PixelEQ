@@ -4,9 +4,9 @@ import android.media.audiofx.*
 import androidx.annotation.RequiresApi
 import kotlin.math.abs
 
-/** gains: 5 band (dB), bass: 0..10 */
+/** gains: minimal 5 band (dB), bass: 0..10, preamp: dB */
 interface EqEngine {
-    fun apply(gains: FloatArray, bass: Float)
+    fun apply(gains: FloatArray, bass: Float, preamp: Float)
     /** false = efek hilang/diambil alih, perlu dibuat ulang */
     fun reapply(): Boolean
     fun release()
@@ -22,14 +22,17 @@ class DpEngine : EqEngine {
         enabled = true
     }
 
-    override fun apply(gains: FloatArray, bass: Float) {
+    private val bands = Array(5) { DynamicsProcessing.EqBand(true, edges[it], 0f) }
+
+    override fun apply(gains: FloatArray, bass: Float, preamp: Float) {
         var peak = 0f
         for (i in 0..4) {
             val g = gains[i] + if (i == 0) bass else if (i == 1) bass * 0.4f else 0f
             peak = maxOf(peak, g)
-            fx.setPreEqBandAllChannelsTo(i, DynamicsProcessing.EqBand(true, edges[i], g))
+            bands[i].gain = g
+            fx.setPreEqBandAllChannelsTo(i, bands[i])
         }
-        fx.setInputGainAllChannelsTo(-peak * 0.4f)
+        fx.setInputGainAllChannelsTo(-peak * 0.4f + preamp)
     }
 
     override fun reapply() = fx.setEnabled(true) == AudioEffect.SUCCESS && fx.hasControl()
@@ -41,12 +44,18 @@ class LegacyEngine : EqEngine {
     private val eq = Equalizer(1000, 0).apply { enabled = true }
     private val boost = runCatching { BassBoost(1000, 0).apply { enabled = true } }.getOrNull()
 
-    override fun apply(gains: FloatArray, bass: Float) {
-        val range = eq.bandLevelRange // milibel
-        for (b in 0 until eq.numberOfBands) {
-            val hz = eq.getCenterFreq(b.toShort()) / 1000
-            val i = centers.indices.minByOrNull { abs(centers[it] - hz) }!!
-            val level = (gains[i] * 100).toInt().coerceIn(range[0].toInt(), range[1].toInt())
+    // Dihitung sekali agar apply() tidak mengalokasi
+    private val range = eq.bandLevelRange // milibel
+    private val source = IntArray(eq.numberOfBands.toInt()) { b ->
+        val hz = eq.getCenterFreq(b.toShort()) / 1000
+        centers.indices.minByOrNull { abs(centers[it] - hz) }!!
+    }
+
+    override fun apply(gains: FloatArray, bass: Float, preamp: Float) {
+        for (b in source.indices) {
+            // Equalizer lama tidak punya input gain, jadi preamp masuk ke tiap band
+            val level = ((gains[source[b]] + preamp) * 100).toInt()
+                .coerceIn(range[0].toInt(), range[1].toInt())
             eq.setBandLevel(b.toShort(), level.toShort())
         }
         boost?.setStrength((bass * 100).toInt().coerceIn(0, 1000).toShort())

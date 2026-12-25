@@ -18,6 +18,17 @@ android {
         targetSdk = 34
         versionCode = 3
         versionName = "1.1.1"
+
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
+        externalNativeBuild {
+            cmake { arguments += "-DANDROID_STL=c++_static" }
+        }
+    }
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
     }
     buildFeatures { viewBinding = true; buildConfig = true }
     compileOptions {

@@ -38,19 +38,19 @@ class MainActivity : AppCompatActivity() {
         val bluetooth = types.any { it == 8 || it == 26 || it == 27 }
         val output = when {
             bluetooth -> "Bluetooth TWS"
-            types.any { it == 3 || it == 4 || it == 22 } -> "Headset kabel"
-            else -> "Speaker HP"
+            types.any { it == 3 || it == 4 || it == 22 } -> "Wired headset"
+            else -> "Phone speaker"
         }
         val viz = prefs.vizStatus
         val playing = audio.isMusicActive
-        val profile = if (bluetooth) "profil aman Bluetooth" else "profil normal"
+        val profile = if (bluetooth) "Bluetooth safe profile" else "normal profile"
         val state = when {
-            !prefs.enabled -> "EQ nonaktif"
-            viz.startsWith("Gagal") || viz.startsWith("EQ global") -> viz
-            prefs.preset == "Auto" && viz != "Mendengarkan" -> "Auto-EQ: $viz"
-            !playing -> "Menunggu audio..."
-            prefs.preset == "Auto" -> "Auto-EQ menyesuaikan suara"
-            else -> "Preset diterapkan"
+            !prefs.enabled -> "EQ inactive"
+            viz.startsWith("Failed") || viz.startsWith("Global EQ") -> viz
+            prefs.preset == "Auto" && viz != "Listening" -> "Auto-EQ: $viz"
+            !playing -> "Waiting for audio..."
+            prefs.preset == "Auto" -> "Auto-EQ adjusting sound"
+            else -> "Preset applied"
         }
         val mode = if (prefs.enabled) "${prefs.preset} · $profile" else "OFF"
         var text = "Output: $output\nEQ: $mode\n$state"
@@ -61,7 +61,7 @@ class MainActivity : AppCompatActivity() {
             val eq = when {
                 !prefs.enabled -> "EQ off"
                 prefs.preset != "Auto" -> "${prefs.preset} EQ active"
-                viz == "Mendengarkan" -> "Auto-EQ active"
+                viz == "Listening" -> "Auto-EQ active"
                 else -> "Auto-EQ unavailable"
             }
             text += "\nPlayer: $name · $eq"

@@ -1,0 +1,27 @@
+{
+  "buildFiles": [
+    "/home/mee/Documents/PixelEQ v1.1/app/src/main/cpp/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/home/mee/Android/Sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/home/mee/Documents/PixelEQ v1.1/app/.cxx/Debug/2s4k1c2d/x86_64",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/home/mee/Android/Sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/home/mee/Documents/PixelEQ v1.1/app/.cxx/Debug/2s4k1c2d/x86_64",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "pixeleq_dsp::@6890427a1f51a3e7e1df": {
+      "artifactName": "pixeleq_dsp",
+      "abi": "x86_64",
+      "output": "/home/mee/Documents/PixelEQ v1.1/app/build/intermediates/cxx/Debug/2s4k1c2d/obj/x86_64/libpixeleq_dsp.so",
+      "runtimeFiles": []
+    }
+  }
+}

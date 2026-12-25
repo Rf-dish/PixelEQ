@@ -1,0 +1,12 @@
+[
+{
+  "directory": "/home/mee/Documents/PixelEQ v1.1/app/.cxx/Debug/2s4k1c2d/arm64-v8a",
+  "command": "/home/mee/Android/Sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/home/mee/Android/Sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dpixeleq_dsp_EXPORTS -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -std=gnu++17 -o CMakeFiles/pixeleq_dsp.dir/pixeleq_dsp.cpp.o -c \"/home/mee/Documents/PixelEQ v1.1/app/src/main/cpp/pixeleq_dsp.cpp\"",
+  "file": "/home/mee/Documents/PixelEQ v1.1/app/src/main/cpp/pixeleq_dsp.cpp"
+},
+{
+  "directory": "/home/mee/Documents/PixelEQ v1.1/app/.cxx/Debug/2s4k1c2d/arm64-v8a",
+  "command": "/home/mee/Android/Sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/home/mee/Android/Sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dpixeleq_dsp_EXPORTS -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -std=gnu++17 -o CMakeFiles/pixeleq_dsp.dir/pixeleq_jni.cpp.o -c \"/home/mee/Documents/PixelEQ v1.1/app/src/main/cpp/pixeleq_jni.cpp\"",
+  "file": "/home/mee/Documents/PixelEQ v1.1/app/src/main/cpp/pixeleq_jni.cpp"
+}
+]

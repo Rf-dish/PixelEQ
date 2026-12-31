@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="this_song">Sumber untuk lagu ini</string>
+    <string name="auto_order">Urutan otomatis (semua lagu)</string>
+    <string name="no_song">Tidak ada lagu yang sedang diputar.</string>
+    <string name="source_auto">Otomatis</string>
+    <string name="source_auto_hint">Ikuti urutan di bawah</string>
+    <string name="source_in_use">%1$s · sedang dipakai</string>
+    <string name="kind_searching">Mencari…</string>
+    <string name="kind_word">Word-synced (per suku kata)</string>
+    <string name="kind_line">Line-synced (sinkron per baris)</string>
+    <string name="kind_plain">Plain (teks biasa)</string>
+    <string name="kind_missing">Tidak ditemukan</string>
+    <string name="kind_failed">Gagal memuat, cek koneksi</string>
+</resources>

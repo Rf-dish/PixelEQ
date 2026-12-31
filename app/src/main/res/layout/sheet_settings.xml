@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+<LinearLayout 
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="24dp">
+  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+      android:text="@string/settings_title" android:textAppearance="?attr/textAppearanceTitleLarge"/>
+  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+      android:layout_marginTop="16dp" android:text="@string/theme_title"
+      android:textAppearance="?attr/textAppearanceTitleSmall"/>
+  <RadioGroup android:id="@+id/themeGroup" android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:layout_marginTop="4dp">
+    <com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/themeSystem"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/theme_system"/>
+    <com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/themeDark"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/theme_dark"/>
+    <com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/themeLight"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/theme_light"/>
+  </RadioGroup>
+  <TextView android:id="@+id/offsetLabel" android:layout_width="wrap_content" android:layout_height="wrap_content"
+      android:layout_marginTop="16dp" android:textAppearance="?attr/textAppearanceTitleSmall"/>
+  <com.google.android.material.slider.Slider android:id="@+id/offsetSlider" android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:valueFrom="-2000" android:valueTo="2000" android:stepSize="100"
+      android:contentDescription="@string/lyrics_offset_name"/>
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:text="@string/lyrics_offset_hint" android:textAppearance="?attr/textAppearanceBodySmall"/>
+  <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/kineticSwitch"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:minHeight="56dp" android:text="@string/kinetic_effects"/>
+  <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/pauseJumpSwitch"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:minHeight="56dp" android:text="@string/pause_jump_lyrics"/>
+  <com.google.android.material.button.MaterialButton android:id="@+id/lyricsProviders"
+      style="?attr/materialButtonOutlinedStyle" android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/providers_title"/>
+  <com.google.android.material.button.MaterialButton android:id="@+id/aboutButton"
+      style="?attr/borderlessButtonStyle" android:layout_width="match_parent"
+      android:layout_height="wrap_content" android:layout_marginTop="4dp" android:minHeight="48dp"
+      android:text="@string/about_title"/>
+</LinearLayout>
+</androidx.core.widget.NestedScrollView>

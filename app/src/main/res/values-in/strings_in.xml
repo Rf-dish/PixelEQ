@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="restricted_hint_xiaomi">Kalau kamu mau aktifin mini player-nya, aktifkan dulu ya izin setelan terbatasnya di %1$s kamu (ada di bagian bawah Info Aplikasi).</string>
+    <string name="restricted_hint_other">Kalau kamu mau aktifin mini player-nya, aktifkan dulu ya izin setelan terbatasnya di %1$s kamu (ada di ikon titik tiga ⋮ kanan atas Info Aplikasi).</string>
+    <string name="bluetooth_connected">%1$s terhubung!</string>
+<string name="bluetooth_connected_generic">Perangkat Bluetooth terhubung!</string>
+</resources>

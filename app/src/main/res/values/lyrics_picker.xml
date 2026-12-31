@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="this_song">Source for this song</string>
+    <string name="auto_order">Automatic order (all songs)</string>
+    <string name="no_song">No song is playing.</string>
+    <string name="source_auto">Automatic</string>
+    <string name="source_auto_hint">Follow the order below</string>
+    <string name="source_in_use">%1$s · in use</string>
+    <string name="kind_searching">Searching…</string>
+    <string name="kind_word">Word-synced (syllable timing)</string>
+    <string name="kind_line">Line-synced</string>
+    <string name="kind_plain">Plain text</string>
+    <string name="kind_missing">Not found</string>
+    <string name="kind_failed">Could not load, check your connection</string>
+</resources>

@@ -44,24 +44,25 @@
           android:minWidth="0dp" android:minHeight="0dp" android:padding="0dp"
           android:insetTop="0dp" android:insetBottom="0dp"
           android:contentDescription="Previous"
-          app:icon="@android:drawable/ic_media_previous" app:iconSize="26dp" app:iconPadding="0dp"
-          app:iconGravity="textStart" app:iconTint="?android:attr/textColorPrimary"/>
+          app:icon="@drawable/ic_mini_previous" app:iconSize="26dp" app:iconPadding="0dp"
+          app:iconGravity="textStart" app:iconTint="@color/mini_icon"/>
       <com.google.android.material.button.MaterialButton
           android:id="@+id/play" style="@style/Widget.MaterialComponents.Button.TextButton"
           android:layout_width="44dp" android:layout_height="48dp"
           android:minWidth="0dp" android:minHeight="0dp" android:padding="0dp"
-          android:insetTop="0dp" android:insetBottom="0dp"
+          android:insetTop="4dp" android:insetBottom="4dp"
           android:contentDescription="Play"
-          app:icon="@android:drawable/ic_media_play" app:iconSize="26dp" app:iconPadding="0dp"
-          app:iconGravity="textStart" app:iconTint="?android:attr/textColorPrimary"/>
+          app:backgroundTint="@color/mini_play_bg" app:cornerRadius="20dp"
+          app:icon="@drawable/ic_mini_play" app:iconSize="28dp" app:iconPadding="0dp"
+          app:iconGravity="textStart" app:iconTint="@color/mini_icon"/>
       <com.google.android.material.button.MaterialButton
           android:id="@+id/next" style="@style/Widget.MaterialComponents.Button.TextButton"
           android:layout_width="44dp" android:layout_height="48dp"
           android:minWidth="0dp" android:minHeight="0dp" android:padding="0dp"
           android:insetTop="0dp" android:insetBottom="0dp"
           android:contentDescription="Next"
-          app:icon="@android:drawable/ic_media_next" app:iconSize="26dp" app:iconPadding="0dp"
-          app:iconGravity="textStart" app:iconTint="?android:attr/textColorPrimary"/>
+          app:icon="@drawable/ic_mini_next" app:iconSize="26dp" app:iconPadding="0dp"
+          app:iconGravity="textStart" app:iconTint="@color/mini_icon"/>
     </LinearLayout>
   </com.google.android.material.card.MaterialCardView>
 </LinearLayout>

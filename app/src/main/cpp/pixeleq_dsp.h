@@ -29,7 +29,7 @@ public:
     void tick(int64_t nowMs);          // mengakhiri hold reverb
     void setTrack(bool metaSpatial);   // lagu baru
     void resetAll();                   // keluar dari mode Auto
-    void glideNeutral(Output out);     // fallback saat tidak ada sinyal
+    void glideNeutral(Output out);     // satu langkah menuju flat (tidak ada sinyal)
     Shaped shape(const Bands& manual, float bass, bool isAuto, Output out, bool mono) const;
 
     const Bands& autoGains() const { return auto_; }
@@ -60,6 +60,8 @@ private:
     bool spatial_ = false;
     float gentleMix_ = 0.f;
     float harshCut_ = 0.f;
+    int silentFrames_ = 0;
+    float silenceMix_ = 0.f;  // 0 = ada audio, 1 = flat total
     float tailDrop_ = 0.f;
     float tailSwing_ = 0.f;
 };

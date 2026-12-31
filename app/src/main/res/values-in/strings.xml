@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Pengaturan</string>
+    <string name="theme_title">Tema Aplikasi</string>
+    <string name="theme_system">Ikuti Sistem</string>
+    <string name="theme_dark">Mode Gelap</string>
+    <string name="theme_light">Mode Terang</string>
+    <string name="lyrics_show">Tampilkan lirik</string>
+    <string name="lyrics_hide">Sembunyikan lirik</string>
+    <string name="lyrics_offset_name">Offset lirik</string>
+    <string name="lyrics_offset">Offset lirik: %1$+d ms</string>
+    <string name="lyrics_offset_hint">Geser ke kanan bila lirik telat, ke kiri bila terlalu cepat.</string>
+    <string name="providers_title">Sumber lirik</string>
+    <string name="clear_cache">Hapus cache lirik</string>
+    <string name="cache_cleared">Cache lirik dihapus</string>
+    <string name="provider_lrclib">LRC tersinkronisasi per baris dengan pencocokan durasi. Katalog luas.</string>
+    <string name="provider_kugou">Sinkron per kata atau baris dengan pencocokan durasi. Bagus untuk lagu Jepang &amp; Asia.</string>
+    <string name="provider_betterlyrics">Sinkron per kata. Tanpa API key, hanya lagu yang sudah ada di cache servernya.</string>
+    <string name="provider_netease">LRC per baris, kuat untuk lagu Asia.</string>
+    <string name="provider_ovh">Lirik polos tanpa waktu, dipakai sebagai cadangan terakhir.</string>
+    <string name="kinetic_effects">Efek lirik kinetik</string>
+    <string name="about_title">Tentang</string>
+    <string name="about_version">Versi %1$s</string>
+    <string name="about_description">Equalizer ringan untuk seluruh sistem Android dengan lirik tersinkronisasi dan tema adaptif.</string>
+    <string name="about_developer">Pengembang</string>
+    <string name="about_support">Dukung · Buy Me a Coffee</string>
+    <string name="about_copyright">© 2026 Rf-dish. Dibuat untuk pencinta musik.</string>
+    <string name="about_no_browser">Browser tidak ditemukan. Buka %1$s</string>
+</resources>

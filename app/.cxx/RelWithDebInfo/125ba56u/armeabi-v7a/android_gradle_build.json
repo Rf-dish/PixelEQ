@@ -1,0 +1,38 @@
+{
+  "buildFiles": [
+    "/home/mee/Documents/PixelEQ v1.1/app/src/main/cpp/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/home/mee/Android/Sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/home/mee/Documents/PixelEQ v1.1/app/.cxx/RelWithDebInfo/125ba56u/armeabi-v7a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/home/mee/Android/Sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/home/mee/Documents/PixelEQ v1.1/app/.cxx/RelWithDebInfo/125ba56u/armeabi-v7a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "pixeleq_dsp::@6890427a1f51a3e7e1df": {
+      "toolchain": "toolchain",
+      "abi": "armeabi-v7a",
+      "artifactName": "pixeleq_dsp",
+      "output": "/home/mee/Documents/PixelEQ v1.1/app/build/intermediates/cxx/RelWithDebInfo/125ba56u/obj/armeabi-v7a/libpixeleq_dsp.so",
+      "runtimeFiles": []
+    }
+  },
+  "toolchains": {
+    "toolchain": {
+      "cCompilerExecutable": "/home/mee/Android/Sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang.lld",
+      "cppCompilerExecutable": "/home/mee/Android/Sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++.lld"
+    }
+  },
+  "cFileExtensions": [],
+  "cppFileExtensions": [
+    "cpp"
+  ]
+}

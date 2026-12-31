@@ -1,0 +1,3 @@
+/home/mee/Documents/PixelEQ v1.1/app/.cxx/RelWithDebInfo/125ba56u/x86_64/CMakeFiles/pixeleq_dsp.dir
+/home/mee/Documents/PixelEQ v1.1/app/.cxx/RelWithDebInfo/125ba56u/x86_64/CMakeFiles/edit_cache.dir
+/home/mee/Documents/PixelEQ v1.1/app/.cxx/RelWithDebInfo/125ba56u/x86_64/CMakeFiles/rebuild_cache.dir

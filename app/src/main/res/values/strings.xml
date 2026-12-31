@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="restricted_hint_xiaomi">If you want to enable the mini player, allow restricted settings first on your %1$s (bottom of App Info).</string>
+    <string name="restricted_hint_other">If you want to enable the mini player, allow restricted settings first on your %1$s (top-right ⋮ menu in App Info).</string>
+    <string name="bluetooth_connected">%1$s connected!</string>
+    <string name="bluetooth_connected_generic">Bluetooth audio connected!</string>
+    <string name="settings_title">Settings</string>
+    <string name="theme_title">App Theme</string>
+    <string name="theme_system">Follow System</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="lyrics_show">Show lyrics</string>
+    <string name="lyrics_hide">Hide lyrics</string>
+    <string name="lyrics_offset_name">Lyrics offset</string>
+    <string name="lyrics_offset">Lyrics offset: %1$+d ms</string>
+    <string name="lyrics_offset_hint">Slide right if the lyrics are late, left if they are early.</string>
+    <string name="providers_title">Lyrics providers</string>
+    <string name="clear_cache">Clear fetched lyrics</string>
+    <string name="cache_cleared">Fetched lyrics cleared</string>
+    <string name="provider_lrclib">Line-synced LRC with duration matching. Broad catalog.</string>
+    <string name="provider_kugou">Word or line sync with duration matching. Good for Japanese and Asian songs.</string>
+    <string name="provider_betterlyrics">Word-synced. Without an API key, only songs already cached on its server.</string>
+    <string name="provider_netease">Line-synced LRC, strong for Asian songs.</string>
+    <string name="provider_ovh">Plain lyrics without timing, used as a last resort.</string>
+    <string name="kinetic_effects">Kinetic lyric effects</string>
+    <string name="pause_jump_lyrics">Pause L jump during lyrics</string>
+    <string name="about_title">About</string>
+    <string name="about_app_name" translatable="false">PixelEQ</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_description">Lightweight system-wide equalizer for Android with synced lyrics and adaptive themes.</string>
+    <string name="about_developer">Developer</string>
+    <string name="about_developer_name" translatable="false">Rf-dish</string>
+    <string name="about_github" translatable="false">GitHub</string>
+    <string name="about_support">Support · Buy Me a Coffee</string>
+    <string name="about_copyright">© 2026 Rf-dish. Made for music lovers.</string>
+    <string name="about_no_browser">No browser found. Visit %1$s</string>
+</resources>

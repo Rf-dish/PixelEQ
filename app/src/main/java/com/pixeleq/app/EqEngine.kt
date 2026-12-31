@@ -24,15 +24,26 @@ class DpEngine : EqEngine {
 
     private val bands = Array(5) { DynamicsProcessing.EqBand(true, edges[it], 0f) }
 
+    /** Faktor potong untuk kenaikan puncak akibat bass; diturunkan untuk Bluetooth. */
+    var bassHeadroom = PEAK_TRIM
+
+    companion object {
+        private const val PEAK_TRIM = 0.4f // HARUS sama dengan kEngineHeadroom di C++
+        const val BT_BASS_HEADROOM = 0.15f // samakan dengan kBtHeadroom di C++
+        const val DEFAULT_BASS_HEADROOM = PEAK_TRIM
+    }
+
     override fun apply(gains: FloatArray, bass: Float, preamp: Float) {
         var peak = 0f
+        var gainPeak = 0f // tanpa bass, sama dengan acuan preamp di C++
         for (i in 0..4) {
+            gainPeak = maxOf(gainPeak, gains[i])
             val g = gains[i] + if (i == 0) bass else if (i == 1) bass * 0.4f else 0f
             peak = maxOf(peak, g)
             bands[i].gain = g
             fx.setPreEqBandAllChannelsTo(i, bands[i])
         }
-        fx.setInputGainAllChannelsTo(-peak * 0.4f + preamp)
+        fx.setInputGainAllChannelsTo(-gainPeak * PEAK_TRIM - (peak - gainPeak) * bassHeadroom + preamp)
     }
 
     override fun reapply() = fx.setEnabled(true) == AudioEffect.SUCCESS && fx.hasControl()
@@ -52,9 +63,13 @@ class LegacyEngine : EqEngine {
     }
 
     override fun apply(gains: FloatArray, bass: Float, preamp: Float) {
+        // Tanpa limiter: sisakan headroom seperti DpEngine agar boost tidak clipping
+        var peak = 0f
+        for (i in 0..4) peak = maxOf(peak, gains[i])
+        val trim = preamp - peak * 0.4f
         for (b in source.indices) {
             // Equalizer lama tidak punya input gain, jadi preamp masuk ke tiap band
-            val level = ((gains[source[b]] + preamp) * 100).toInt()
+            val level = ((gains[source[b]] + trim) * 100).toInt()
                 .coerceIn(range[0].toInt(), range[1].toInt())
             eq.setBandLevel(b.toShort(), level.toShort())
         }

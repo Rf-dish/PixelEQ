@@ -1,0 +1,4 @@
+# ninja log v5
+1	392	1798715348169286063	CMakeFiles/pixeleq_dsp.dir/pixeleq_jni.cpp.o	81d2bf5bedb0d97c
+0	407	1798715348185285944	CMakeFiles/pixeleq_dsp.dir/pixeleq_dsp.cpp.o	5dda9d65066c930
+407	440	1798715348222285670	/home/mee/Documents/PixelEQ v1.1/app/build/intermediates/cxx/RelWithDebInfo/125ba56u/obj/armeabi-v7a/libpixeleq_dsp.so	38d0931789d5f1ee

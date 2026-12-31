@@ -1,4 +1,4 @@
 # ninja log v5
-1	319	1798123503272079104	CMakeFiles/pixeleq_dsp.dir/pixeleq_jni.cpp.o	8bb9098509ec4dff
-0	322	1798123503274079161	CMakeFiles/pixeleq_dsp.dir/pixeleq_dsp.cpp.o	ceda68c68594e2dd
-322	362	1798123503320080467	/home/mee/Documents/PixelEQ v1.1/app/build/intermediates/cxx/Debug/2s4k1c2d/obj/x86_64/libpixeleq_dsp.so	fdf903207e8262a6
+376	414	1798637062129452346	/home/mee/Documents/PixelEQ v1.1/app/build/intermediates/cxx/Debug/2s4k1c2d/obj/x86_64/libpixeleq_dsp.so	fdf903207e8262a6
+6	376	1798637062087514201	CMakeFiles/pixeleq_dsp.dir/pixeleq_jni.cpp.o	8bb9098509ec4dff
+5	374	1798637062085294990	CMakeFiles/pixeleq_dsp.dir/pixeleq_dsp.cpp.o	ceda68c68594e2dd

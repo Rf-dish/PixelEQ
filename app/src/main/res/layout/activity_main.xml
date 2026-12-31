@@ -2,28 +2,44 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true">
-  <com.google.android.material.appbar.AppBarLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:fitsSystemWindows="true">
+  <com.google.android.material.appbar.AppBarLayout android:id="@+id/appbar" android:layout_width="match_parent" android:layout_height="wrap_content" android:fitsSystemWindows="true">
     <com.google.android.material.appbar.CollapsingToolbarLayout style="?attr/collapsingToolbarLayoutLargeStyle"
         android:layout_width="match_parent" android:layout_height="?attr/collapsingToolbarLayoutLargeSize"
-        app:title="Equalizer" app:layout_scrollFlags="scroll|exitUntilCollapsed|snap">
+        app:titleEnabled="false" app:layout_scrollFlags="scroll|exitUntilCollapsed|snap">
       <com.google.android.material.appbar.MaterialToolbar android:layout_width="match_parent"
-          android:layout_height="?attr/actionBarSize" app:layout_collapseMode="pin"/>
+          android:layout_height="?attr/actionBarSize" app:layout_collapseMode="pin">
+        <ImageButton android:id="@+id/settings" android:layout_width="48dp" android:layout_height="48dp"
+            android:layout_gravity="end|center_vertical" android:layout_marginEnd="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/settings_title" android:src="@drawable/ic_settings"/>
+        <ImageButton android:id="@+id/lyricsToggle" android:layout_width="48dp" android:layout_height="48dp"
+            android:layout_gravity="end|center_vertical"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/lyrics_hide" android:src="@drawable/ic_visibility"/>
+      </com.google.android.material.appbar.MaterialToolbar>
+      <com.pixeleq.app.BrandTitleView android:id="@+id/brand" android:layout_width="match_parent"
+          android:layout_height="match_parent" android:contentDescription="quaizer"/>
     </com.google.android.material.appbar.CollapsingToolbarLayout>
   </com.google.android.material.appbar.AppBarLayout>
   <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent"
       app:layout_behavior="@string/appbar_scrolling_view_behavior">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+      <com.pixeleq.app.LyricsView android:id="@+id/lyrics" android:layout_width="match_parent"
+          android:layout_height="260dp" android:visibility="gone"/>
+      <com.pixeleq.app.MiniVisualizerView android:id="@+id/visualizer" android:layout_width="match_parent" android:layout_height="36dp"
+          android:paddingHorizontal="20dp" android:layout_marginBottom="6dp" android:importantForAccessibility="no"/>
       <include android:id="@+id/mini" layout="@layout/mini_player"/>
       <com.google.android.material.card.MaterialCardView style="@style/EqCard" app:cardCornerRadius="28dp">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="vertical" android:paddingHorizontal="24dp" android:paddingVertical="12dp">
-          <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/master" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:text="Equalizer global" android:textSize="18sp"/>
+          <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/master" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:text="Global equalizer" android:textSize="18sp"/>
         </LinearLayout>
       </com.google.android.material.card.MaterialCardView>
       <com.google.android.material.card.MaterialCardView style="@style/EqCard" app:cardCornerRadius="24dp">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="vertical" android:paddingHorizontal="24dp" android:paddingVertical="12dp">
           <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/autoStart" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:text="Auto-start on boot" android:textSize="18sp"/>
+          <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/monoCue" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:text="Mono switch sound cue" android:textSize="18sp"/>
         </LinearLayout>
       </com.google.android.material.card.MaterialCardView>
       <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none" android:layout_marginBottom="12dp">
@@ -53,4 +69,7 @@
       </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
   </androidx.core.widget.NestedScrollView>
+  <com.pixeleq.app.LyricsHeaderView android:id="@+id/headerLyrics" android:layout_width="match_parent"
+      android:layout_height="match_parent" android:elevation="8dp" android:outlineProvider="none"
+      android:importantForAccessibility="no"/>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
